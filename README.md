@@ -1,12 +1,23 @@
 # RADIUS 工地值守台
 
-[English](README.en.md) · [模型与 GPS 配置](docs/SETUP.md) · [许可与来源](NOTICE.md) · [隐私与安全](SECURITY.md) · [贡献指南](CONTRIBUTING.md)
+[English](README.en.md) · [在线安装包下载](https://github.com/don7how/RADIUS/releases/latest) · [模型与 GPS 配置](docs/SETUP.md) · [许可与来源](NOTICE.md) · [隐私与安全](SECURITY.md) · [贡献指南](CONTRIBUTING.md)
 
 **面向 Windows 的本地工地值守工作台：把门岗台账、车辆定位、电子围栏、人机安全半径、车牌识别和装载检查放进同一个浏览器界面，数据留在本机。**
 
 RADIUS 面向施工现场的门岗、调度和安全值守人员。工作台由本机 Python 服务提供，浏览器只访问 `127.0.0.1`；台账与定位状态写入本地 SQLite，视觉推理在装有本地模型的机器上完成，不需要云账号，也不依赖在线地图瓦片。
 
 仓库提供**源码、依赖声明、虚构场地配置和完整可运行的演示模式**。模型权重、真实场地几何、摄像头画面和业务数据库不在仓库内，由使用者在自己的环境中准备。
+
+## 在线安装包：首次运行自动下载运行环境
+
+[GitHub Releases](https://github.com/don7how/RADIUS/releases/latest) 提供轻量在线安装包 `RADIUS-Setup-v1.0.0-Windows-x64.zip`（约 17 MB）。压缩包已内置图形启动器 `RADIUS.exe`、首次安装器 `RADIUS-Setup.exe`、完整 `app/` 与 `web/`、GeoCalib 源码包，以及上游镜像拿不到的自训练 CIS 检测权重 `runs/cis_detection_full/weights/best.pt`（20.8 MB）。
+
+1. 将 ZIP 解压到较短且有写权限的目录，例如 `D:\RADIUS-Online`，双击 `RADIUS-Setup.exe`。
+2. 首次运行显示下载进度：自动获取 Python 3.11.9 嵌入式运行时、`requirements.txt` 与 `requirements-vision.txt` 依赖、`kornia==0.9.0`，随后下载并校验 GeoCalib、YOLO26-plate 与 Qwen3-VL-2B-Instruct 权重。全部完成后写入 `engine/runtime-ready.json` 并自动以完整视觉模式启动工作台；以后可直接运行 `RADIUS.exe --vision` 或再次运行 `RADIUS-Setup.exe`。
+3. 每个组件按「官方源 → 国内镜像」顺序尝试，失败或长时间低速自动换下一个源并保留 `.part` 继续断点续传。Python 回退华为云、npmmirror、阿里云；pip 回退清华 TUNA、阿里云、中科大；Hugging Face 回退 `hf-mirror.com`；GitHub Release 权重回退 ghproxy.net、gh-proxy.com。自定义权重随包提供，不依赖第三方下载站。
+4. 需要本机代理时执行 `RADIUS-Setup.exe --proxy http://127.0.0.1:7892`；也可设置 `HTTPS_PROXY` 环境变量。`RADIUS-Setup.exe --verify` 只核验已装组件，`--repair` 强制重新检查并补齐缺失文件。日志在 `%LOCALAPPDATA%\RADIUS\logs\bootstrap.log`。
+
+在线引导器按 `requirements*.txt` 从镜像现场解析依赖版本，不保证与离线发行包固定的 Python/PyTorch 版本逐字节一致；默认提供完整视觉、门岗、安全半径、模拟定位与装载检查所需的 Python 组件，真实 GPS 网关的 JRE/Traccar 仍需按[配置指南](docs/SETUP.md)另行安装。首次初始化需要下载数 GB 数据，但发布包已经携带无法从上游镜像取得的启动器、应用代码与自训练权重。
 
 ## 功能总览
 

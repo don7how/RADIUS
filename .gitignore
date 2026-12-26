@@ -7,6 +7,7 @@
 /web/samples/
 /app/config/*
 !/app/config/gps-site.json
+!/app/config/bootstrap-manifest.json
 /.radius*/
 *.sqlite*
 *.db*

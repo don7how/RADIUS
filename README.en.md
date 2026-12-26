@@ -1,12 +1,23 @@
 # RADIUS Worksite Console
 
-[简体中文](README.md) · [Models and GPS](docs/SETUP.en.md) · [Licensing and credits](NOTICE.md) · [Privacy and security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[简体中文](README.md) · [Download online setup](https://github.com/don7how/RADIUS/releases/latest) · [Models and GPS](docs/SETUP.en.md) · [Licensing and credits](NOTICE.md) · [Privacy and security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 **A local-first Windows console for construction sites: one browser workspace for the gate ledger, vehicle tracking, geofence alerts, monocular person–machine safety distances, Chinese plate recognition and load inspection — with the data kept on the local machine.**
 
 RADIUS is built for gate staff, dispatchers and safety duty personnel. A local Python service serves the browser on `127.0.0.1`; the gate ledger and positioning state are stored in local SQLite databases, and vision inference runs on the same machine with locally installed models. No cloud account is needed and no online map tiles are required.
 
 The repository ships **source code, dependency declarations, a fictional site configuration and a complete runnable demo**. Model weights, real site geometry, camera footage and operational databases are not included and must be prepared for your own environment.
+
+## Online setup: runtime provisioned on first launch
+
+[GitHub Releases](https://github.com/don7how/RADIUS/releases/latest) provides the lightweight online package `RADIUS-Setup-v1.0.0-Windows-x64.zip` (about 17 MB). It already bundles the `RADIUS.exe` launcher, the `RADIUS-Setup.exe` first-run installer, the complete `app/` and `web/` trees, the GeoCalib Python package, and the custom-trained CIS detector `runs/cis_detection_full/weights/best.pt` (20.8 MB) that upstream mirrors cannot supply.
+
+1. Extract the ZIP to a short writable path such as `D:\RADIUS-Online` and double-click `RADIUS-Setup.exe`.
+2. On first launch it shows download progress, fetches an embedded Python 3.11.9 runtime, installs `requirements.txt`, `requirements-vision.txt` and `kornia==0.9.0`, then downloads and hash-checks GeoCalib, YOLO26-plate and the Qwen3-VL-2B-Instruct snapshot. When complete it writes `engine/runtime-ready.json` and opens the console in full vision mode. Later launches can call `RADIUS.exe --vision` or `RADIUS-Setup.exe` directly.
+3. Every component tries its official source first and falls back to mirrors on failure or sustained low speed, keeping `.part` files for HTTP resume. Python falls back to Huawei Cloud, npmmirror and Aliyun; pip to Tsinghua TUNA, Aliyun and USTC; Hugging Face to `hf-mirror.com`; GitHub release weights to ghproxy.net and gh-proxy.com. Custom weights ship inside the package.
+4. `RADIUS-Setup.exe --proxy http://127.0.0.1:7892` routes downloads through a local proxy; `HTTPS_PROXY` is also honored. `--verify` checks installed components without downloading and `--repair` rechecks and fills gaps. Logs go to `%LOCALAPPDATA%\RADIUS\logs\bootstrap.log`.
+
+The online bootstrapper resolves package versions from live `requirements*.txt` indexes and does not guarantee byte-identical Python/PyTorch pins to the offline edition. It installs everything needed for vision, gate, safety-radius, simulated tracking and load inspection in Python; the JRE/Traccar used by the optional live GPS gateway is still a separate install described in the [setup guide](docs/SETUP.en.md). First-time provisioning still downloads several gigabytes; everything that cannot be obtained from an upstream mirror is already inside the release archive.
 
 ## At a glance
 

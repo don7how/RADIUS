@@ -1,0 +1,181 @@
+{
+    "schema":  1,
+    "python":  {
+                   "version":  "3.11.9",
+                   "size":  0,
+                   "sha256":  "",
+                   "urls":  [
+                                "https://www.python.org/ftp/python/3.11.9/python-3.11.9-embed-amd64.zip",
+                                "https://mirrors.huaweicloud.com/python/3.11.9/python-3.11.9-embed-amd64.zip",
+                                "https://registry.npmmirror.com/-/binary/python/3.11.9/python-3.11.9-embed-amd64.zip",
+                                "https://mirrors.aliyun.com/python-release/windows/python-3.11.9-embed-amd64.zip"
+                            ]
+               },
+    "pip":  {
+                "getPipUrls":  [
+                                   "https://bootstrap.pypa.io/get-pip.py"
+                               ],
+                "requirementFiles":  [
+                                         "requirements.txt",
+                                         "requirements-vision.txt"
+                                     ],
+                "extra":  [
+                              "kornia==0.9.0"
+                          ],
+                "indexes":  [
+                                {
+                                    "name":  "PyPI 官方",
+                                    "url":  "https://pypi.org/simple"
+                                },
+                                {
+                                    "name":  "清华 TUNA",
+                                    "url":  "https://pypi.tuna.tsinghua.edu.cn/simple"
+                                },
+                                {
+                                    "name":  "阿里云",
+                                    "url":  "https://mirrors.aliyun.com/pypi/simple/"
+                                },
+                                {
+                                    "name":  "中科大",
+                                    "url":  "https://pypi.mirrors.ustc.edu.cn/simple/"
+                                }
+                            ]
+            },
+    "files":  [
+                  {
+                      "name":  "Qwen3-VL / config.json",
+                      "dest":  "app/models/payload/Qwen3-VL-2B-Instruct/config.json",
+                      "size":  1505,
+                      "sha256":  "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+                      "urls":  [
+                                   "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/config.json",
+                                   "https://hf-mirror.com/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/config.json"
+                               ]
+                  },
+                  {
+                      "name":  "Qwen3-VL / generation_config.json",
+                      "dest":  "app/models/payload/Qwen3-VL-2B-Instruct/generation_config.json",
+                      "size":  269,
+                      "sha256":  "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+                      "urls":  [
+                                   "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/generation_config.json",
+                                   "https://hf-mirror.com/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/generation_config.json"
+                               ]
+                  },
+                  {
+                      "name":  "Qwen3-VL / preprocessor_config.json",
+                      "dest":  "app/models/payload/Qwen3-VL-2B-Instruct/preprocessor_config.json",
+                      "size":  390,
+                      "sha256":  "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+                      "urls":  [
+                                   "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/preprocessor_config.json",
+                                   "https://hf-mirror.com/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/preprocessor_config.json"
+                               ]
+                  },
+                  {
+                      "name":  "Qwen3-VL / tokenizer_config.json",
+                      "dest":  "app/models/payload/Qwen3-VL-2B-Instruct/tokenizer_config.json",
+                      "size":  10868,
+                      "sha256":  "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+                      "urls":  [
+                                   "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/tokenizer_config.json",
+                                   "https://hf-mirror.com/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/tokenizer_config.json"
+                               ]
+                  },
+                  {
+                      "name":  "Qwen3-VL / video_preprocessor_config.json",
+                      "dest":  "app/models/payload/Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+                      "size":  385,
+                      "sha256":  "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+                      "urls":  [
+                                   "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/video_preprocessor_config.json",
+                                   "https://hf-mirror.com/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/video_preprocessor_config.json"
+                               ]
+                  },
+                  {
+                      "name":  "Qwen3-VL / vocab.json",
+                      "dest":  "app/models/payload/Qwen3-VL-2B-Instruct/vocab.json",
+                      "size":  2776833,
+                      "sha256":  "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+                      "urls":  [
+                                   "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/vocab.json",
+                                   "https://hf-mirror.com/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/vocab.json"
+                               ]
+                  },
+                  {
+                      "name":  "Qwen3-VL / merges.txt",
+                      "dest":  "app/models/payload/Qwen3-VL-2B-Instruct/merges.txt",
+                      "size":  1671839,
+                      "sha256":  "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+                      "urls":  [
+                                   "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/merges.txt",
+                                   "https://hf-mirror.com/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/merges.txt"
+                               ]
+                  },
+                  {
+                      "name":  "Qwen3-VL / tokenizer.json",
+                      "dest":  "app/models/payload/Qwen3-VL-2B-Instruct/tokenizer.json",
+                      "size":  7032403,
+                      "sha256":  "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+                      "urls":  [
+                                   "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/tokenizer.json",
+                                   "https://hf-mirror.com/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/tokenizer.json"
+                               ]
+                  },
+                  {
+                      "name":  "Qwen3-VL / chat_template.json",
+                      "dest":  "app/models/payload/Qwen3-VL-2B-Instruct/chat_template.json",
+                      "size":  5502,
+                      "sha256":  "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+                      "urls":  [
+                                   "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/chat_template.json",
+                                   "https://hf-mirror.com/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/chat_template.json"
+                               ]
+                  },
+                  {
+                      "name":  "Qwen3-VL / model.safetensors",
+                      "dest":  "app/models/payload/Qwen3-VL-2B-Instruct/model.safetensors",
+                      "size":  4255140312,
+                      "sha256":  "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+                      "urls":  [
+                                   "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/model.safetensors",
+                                   "https://hf-mirror.com/Qwen/Qwen3-VL-2B-Instruct/resolve/89644892e4d85e24eaac8bacfd4f463576704203/model.safetensors"
+                               ]
+                  },
+                  {
+                      "name":  "GeoCalib pinhole",
+                      "dest":  "app/models/geocalib/geocalib-pinhole.tar",
+                      "size":  116074121,
+                      "sha256":  "86d6aeacd8bbd974c59ce39f61854e00d36911c732ad89be471476fd708722ac",
+                      "urls":  [
+                                   "https://github.com/cvg/GeoCalib/releases/download/v1.0/geocalib-pinhole.tar",
+                                   "https://ghproxy.net/https://github.com/cvg/GeoCalib/releases/download/v1.0/geocalib-pinhole.tar",
+                                   "https://gh-proxy.com/https://github.com/cvg/GeoCalib/releases/download/v1.0/geocalib-pinhole.tar"
+                               ]
+                  },
+                  {
+                      "name":  "YOLO26-plate / plate_rec_color.pth",
+                      "dest":  "app/models/plate-reader/upstream/weights/plate_rec_color.pth",
+                      "size":  750453,
+                      "sha256":  "786833c12c05aaaabf62db4e1acc94a83f72891c79ad22c1809389b26d802187",
+                      "urls":  [
+                                   "https://raw.githubusercontent.com/we0091234/yolo26-plate/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5/weights/plate_rec_color.pth",
+                                   "https://github.com/we0091234/yolo26-plate/raw/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5/weights/plate_rec_color.pth",
+                                   "https://ghproxy.net/https://raw.githubusercontent.com/we0091234/yolo26-plate/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5/weights/plate_rec_color.pth",
+                                   "https://gh-proxy.com/https://raw.githubusercontent.com/we0091234/yolo26-plate/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5/weights/plate_rec_color.pth"
+                               ]
+                  },
+                  {
+                      "name":  "YOLO26-plate / yolo26s-plate-detect.pt",
+                      "dest":  "app/models/plate-reader/upstream/weights/yolo26s-plate-detect.pt",
+                      "size":  64131845,
+                      "sha256":  "edb14a054b36d3edc6dfc06f4a9f7fe78912b28504bfb5dd261576886c3aeb0f",
+                      "urls":  [
+                                   "https://raw.githubusercontent.com/we0091234/yolo26-plate/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5/weights/yolo26s-plate-detect.pt",
+                                   "https://github.com/we0091234/yolo26-plate/raw/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5/weights/yolo26s-plate-detect.pt",
+                                   "https://ghproxy.net/https://raw.githubusercontent.com/we0091234/yolo26-plate/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5/weights/yolo26s-plate-detect.pt",
+                                   "https://gh-proxy.com/https://raw.githubusercontent.com/we0091234/yolo26-plate/72fdaaf8b6b16115fa697f4c7f1bb101a34ae0c5/weights/yolo26s-plate-detect.pt"
+                               ]
+                  }
+              ]
+}
