@@ -1,12 +1,25 @@
 # RADIUS Worksite Console
 
-[简体中文](README.md) · [Models and GPS](docs/SETUP.en.md) · [Licensing and credits](NOTICE.md) · [Privacy and security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[简体中文](README.md) · [Download Windows offline build](https://github.com/don7how/RADIUS/releases/latest) · [Models and GPS](docs/SETUP.en.md) · [Licensing and credits](NOTICE.md) · [Privacy and security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 **A local-first Windows console for construction sites: one browser workspace for the gate ledger, vehicle tracking, geofence alerts, monocular person–machine safety distances, Chinese plate recognition and load inspection — with the data kept on the local machine.**
 
 RADIUS is built for gate staff, dispatchers and safety duty personnel. A local Python service serves the browser on `127.0.0.1`; the gate ledger and positioning state are stored in local SQLite databases, and vision inference runs on the same machine with locally installed models. No cloud account is needed and no online map tiles are required.
 
 The repository ships **source code, dependency declarations, a fictional site configuration and a complete runnable demo**. Model weights, real site geometry, camera footage and operational databases are not included and must be prepared for your own environment.
+
+## Download the Windows x64 offline build
+
+If you would rather not set up Python, CUDA or model files yourself, download the [Windows x64 offline build from GitHub Releases](https://github.com/don7how/RADIUS/releases/latest). The bundle already contains the launcher `RADIUS 工地值守台.exe`, Python 3.11.15, CUDA-enabled PyTorch, model weights, OpenJDK 21 JRE, Traccar 6.17.0, two demo videos, an offline satellite base image and the 65-epoch training history. Extract it and double-click the EXE; no separate Python, Java or Conda install and no internet connection are needed for normal use.
+
+**The EXE is only a launcher and cannot run on its own.** The roughly 23 KB executable must stay together with the adjacent `app`, `engine`, `web` and `runs` folders. The unpacked bundle is about **7.94 GB across roughly 18,000 files**. GitHub requires each Release asset to be under 2 GiB, so the package is published as a multi-volume 7z archive (`RADIUS-Console-v1.0.0-Windows-x64.7z.001`, `.002`, …) with `SHA256SUMS.txt`.
+
+1. Install [7-Zip](https://www.7-zip.org/) (23.01 or newer).
+2. Download **every** `RADIUS-Console-v1.0.0-Windows-x64.7z.0xx` volume and `SHA256SUMS.txt` from the Releases page into one folder. Do not rename or skip any volume. Optionally compare `Get-ChildItem .\RADIUS-Console-v1.0.0-Windows-x64.7z.* | Get-FileHash -Algorithm SHA256` against `SHA256SUMS.txt`.
+3. Right-click the first volume `.7z.001` and choose 7-Zip → Extract Here, or run `7z x .\RADIUS-Console-v1.0.0-Windows-x64.7z.001 -oD:\` in PowerShell. 7-Zip reads the remaining volumes automatically and reports an error if one is missing, producing `D:\RADIUS`.
+4. Double-click `D:\RADIUS\RADIUS 工地值守台.exe`. The launcher starts the bundled components and opens the console. Operational data defaults to `%LOCALAPPDATA%\RADIUS\SiteConsole`, separate from the program folder; closing the launcher window stops the local service.
+
+The bundle's `使用说明.txt`, `组件与来源.txt` and `组件版本与模型校验.json` list operating notes, component versions and file hashes. Third-party models, demo footage, map imagery and runtimes inside the offline bundle remain under their respective licences. The EXE is not commercially code-signed, so the first launch may raise a SmartScreen prompt; verify the volume hashes and the download source first. The source repository itself still excludes weights, samples and runtimes; see [licensing and credits](NOTICE.md).
 
 ## At a glance
 
