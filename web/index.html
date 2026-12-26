@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- RADIUS source edition, modified 2026-12-26. AGPL-3.0-only -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101614" />
+    <meta name="description" content="CIS 施工现场危险半径智能识别控制台" />
+    <title>安全半径 · RADIUS</title>
+    <script>function openOldGate(){if(location.hash==='#fleet')location.replace('fleet.html#fleet');} openOldGate(); addEventListener('hashchange', openOldGate);</script>
+    <link rel="stylesheet" href="styles.css?v=stations" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="工作台导航">
+        <div class="brand"><div class="brand-mark"><span></span><span></span><span></span></div><div><strong>RADIUS</strong><small>工地值守台</small></div></div>
+        <nav class="nav-list" aria-label="切换功能">
+          <a class="nav-item active" aria-current="page" href="./"><span class="nav-icon" aria-hidden="true">◎</span>安全半径</a>
+          <a class="nav-item" href="fleet.html"><span class="nav-icon" aria-hidden="true">▤</span>车辆门岗</a>
+          <a class="nav-item" href="tracking.html"><span class="nav-icon" aria-hidden="true">⌖</span>车辆定位</a>
+          <a class="nav-item" href="payload.html"><span class="nav-icon" aria-hidden="true">▱</span>装载检查</a>
+        </nav>
+      </aside>
+      <main class="main-content" id="console">
+        <header class="topbar"><div><span class="section-kicker">SAFETY / 01</span><h1>作业区安全半径</h1>
+          <p class="subtitle">识别设备和人员，在画面上查看地面距离和人员越界情况。</p></div></header>
+        <section class="metric-row" aria-label="当前画面">
+          <article class="metric-card accent"><div class="metric-label">地面测距</div><div class="metric-value" id="groundState">待估算</div><div class="metric-foot">固定机位 · 地面平面</div></article>
+          <article class="metric-card"><div class="metric-label">设置半径</div><div class="metric-value"><span id="metricRadius">8</span><span class="metric-unit"> m</span></div><div class="metric-foot">以设备框底边中点为参考</div></article>
+          <article class="metric-card"><div class="metric-label">当前作业设备</div><div class="metric-value" id="metricEquipment">—</div><div class="metric-foot">车辆和工程机械</div></article>
+          <article class="metric-card"><div class="metric-label">禁入区内人员</div><div class="metric-value" id="metricInside">—</div><div class="metric-foot">按人统计本帧结果</div></article>
+        </section>
+
+        <section class="workspace-grid station-grid">
+          <article class="panel input-panel">
+            <div class="panel-head">
+              <div><span class="section-kicker">INPUT / 01</span><h2>作业区识别来源</h2></div>
+              <span class="mode-badge" id="modeBadge">真实 API</span>
+            </div>
+
+            <div class="source-tabs" role="tablist" aria-label="识别来源">
+              <button class="source-tab active" data-source="upload" type="button"><span>↥</span><b>作业区文件</b><small>图片 / 视频</small></button>
+              <button class="source-tab" data-source="camera" type="button"><span>◉</span><b>作业区镜头</b><small>浏览器授权</small></button>
+            </div>
+
+            <div class="source-content" id="uploadSource">
+              <div class="dropzone" id="dropzone" tabindex="0">
+                <input id="fileInput" type="file" accept="image/*,video/*" hidden />
+                <div class="drop-icon">↥</div>
+                <h3>作业区图片或录像</h3>
+                <p>支持 JPG、PNG、WEBP、MP4，单个文件不超过 200 MB</p>
+                <button class="outline-button" id="browseButton" type="button">选择作业区文件 <span>→</span></button>
+              </div>
+              <div class="file-chip hidden" id="fileChip"><span class="file-icon">▣</span><span><b id="fileName">未选择文件</b><small id="fileMeta">—</small></span><button id="clearFile" type="button" aria-label="移除文件">×</button></div>
+            </div>
+
+            <div class="source-content hidden" id="cameraSource">
+              <div class="camera-setup">
+                <div class="camera-icon">◉</div>
+                <h3>接入作业区摄像头</h3>
+                <p>浏览器只会在你点击开始后请求摄像头权限。</p>
+                <label class="field-label" for="safetyDevice">作业区摄像头</label><select id="safetyDevice" class="plain-input"><option value="">系统默认摄像头</option></select>
+                <button class="primary-button" id="startCamera" type="button"><span>●</span> 开启作业区摄像头</button>
+                <button class="text-button hidden" id="stopCamera" type="button">停止摄像头</button>
+              </div>
+            </div>
+
+            <div class="ground-controls">
+              <div class="ground-title"><b>地面测距</b><span id="calStatus" role="status">等待作业区画面</span></div>
+              <p>固定机位、平坦作业面。开始识别时自动估算透视，填写镜头到该地面的垂直高度后即可测距。</p>
+              <div class="ground-inputs"><label for="cameraHeight">镜头离地高度（米）<input id="cameraHeight" type="number" min="0.05" max="200" step="any" placeholder="现场实测"></label>
+                <button id="autoGround" class="outline-button" type="button" disabled>估算当前画面</button></div>
+              <p id="autoNote" role="status"></p>
+              <details class="manual-ground"><summary>用地面矩形手动标定</summary>
+                <p>输入矩形两边的实测长度，然后依次点击近左 A、近右 B、远右 C、远左 D。测量限于矩形内。</p>
+                <div class="ground-inputs"><label>AB 长（米）<input id="groundWidth" type="number" min="0.01" step="any" placeholder="实测值"></label>
+                  <label>BC 宽（米）<input id="groundDepth" type="number" min="0.01" step="any" placeholder="实测值"></label>
+                  <button id="pickGround" type="button" class="outline-button" disabled>在画面取点</button>
+                  <button id="cancelGround" type="button" class="text-button" hidden>取消取点</button></div>
+              </details>
+              <button id="clearGround" type="button" class="text-button" hidden>清除标定</button>
+            </div>
+            <div class="ground-controls radius-setting" id="settings">
+              <div class="ground-title"><b>设备禁入半径</b><strong><span id="ruleRadius">8</span> m</strong></div>
+            <input id="radiusRange" aria-label="禁入半径（米）" type="range" min="3" max="20" value="8">
+            <div class="range-labels"><span>3 m</span><span id="radiusValue">当前 8 m</span><span>20 m</span></div>
+            </div>
+            <details class="input-options station-settings"><summary>安全识别服务设置</summary>
+              <label class="field-label" for="apiBase">推理服务地址 <span>可选</span></label>
+              <div class="input-with-icon"><span>⌁</span><input id="apiBase" type="url" value="http://127.0.0.1:8000" placeholder="本机服务地址" /><span class="input-status" id="apiStatus">●</span></div>
+              <div class="option-row"><label class="toggle-label"><input id="realInference" type="checkbox" checked /><span class="toggle"></span><span>使用真实 YOLO API</span></label><button class="text-button" id="advancedToggle" type="button">高级参数 <span>⌄</span></button></div>
+              <div class="advanced-options hidden" id="advancedOptions">
+                <label class="field-label" for="modelId">模型标识</label>
+                <input class="plain-input" id="modelId" value="yolo26n" />
+                <label class="field-label" for="apiToken">Bearer Token <span>可选</span></label>
+                <input class="plain-input" id="apiToken" type="password" placeholder="仅用于受保护的 YOLO API" />
+                <label class="field-label" for="confidence">置信度阈值 <output id="confidenceValue">0.35</output></label>
+                <input id="confidence" type="range" min="0.1" max="0.9" value="0.35" step="0.05" />
+              </div>
+            </details>
+          </article>
+
+          <article class="panel preview-panel">
+            <div class="panel-head preview-head">
+              <div><span class="section-kicker">VISION / 02</span><h2>现场画面</h2></div>
+              <div class="preview-actions"><span class="live-label hidden" id="liveLabel"><span class="pulse red-pulse"></span>LIVE</span><button class="icon-button dark" id="fullscreenButton" type="button" title="全屏预览">⛶</button></div>
+            </div>
+            <div class="stage" id="stage">
+              <div class="stage-empty" id="stageEmpty"><div class="empty-rings"><span></span><span></span><span></span></div><b>等待识别画面</b><small>上传文件或开启摄像头后，画面会显示在这里</small></div>
+              <img id="imagePreview" alt="待识别图片" class="media-preview hidden" />
+              <video id="videoPreview" class="media-preview hidden" muted playsinline></video>
+              <canvas id="overlayCanvas" class="overlay-canvas"></canvas>
+              <div class="stage-meta hidden" id="stageMeta"><span id="frameLabel">FRAME 0001</span><span id="latencyLabel">— ms</span></div>
+              <div class="scan-line hidden" id="scanLine"></div>
+            </div>
+            <div class="preview-footer">
+              <div class="legend"><span><i class="legend-dot person"></i>人员</span><span><i class="legend-dot machine"></i>设备</span><span><i class="legend-dot hazard"></i>危险半径</span></div>
+              <button class="primary-button analyze-button" id="analyzeButton" type="button" disabled><span>✦</span> 开始识别</button>
+            </div>
+            <div class="frame-distances"><h3>本帧人车距离</h3><div id="distanceList">完成地面测距设置后显示配对结果。</div></div>
+          </article>
+        </section>
+
+        <section class="insight-grid" id="history">
+          <article class="panel insight-panel">
+            <div class="panel-head"><div><span class="section-kicker">INSIGHT / 03</span><h2>识别摘要</h2></div><span class="timestamp" id="timestamp">等待任务</span></div>
+            <div class="summary-main"><div class="score-ring" id="scoreRing"><div><strong id="riskScore">—</strong><small>越界人数</small></div></div><div class="summary-copy"><span class="status-tag neutral" id="summaryStatus">尚未识别</span><h3 id="summaryTitle">把一帧现场画面交给 RADIUS</h3><p id="summaryText">系统会识别 10 类 CIS 目标，并判断人员是否进入车辆或设备的危险半径。</p></div></div>
+            <div class="object-counts" id="objectCounts"><div><b>—</b><small>人员</small></div><div><b>—</b><small>设备</small></div><div><b>—</b><small>告警</small></div><div><b>—</b><small>耗时</small></div></div>
+          </article>
+          <article class="panel detection-panel" id="models">
+            <div class="panel-head"><div><span class="section-kicker">OBJECTS / 04</span><h2>目标明细</h2></div><button class="text-button" id="exportButton" type="button">导出 JSON ↗</button></div>
+            <div class="detection-list" id="detectionList"><div class="list-empty">识别后将在这里列出目标、置信度和安全状态。</div></div>
+          </article>
+        </section>
+
+        <footer class="page-footer"><span>RADIUS · CIS 10 类危险半径识别</span><span>数据仅用于安全辅助判断，请结合现场管理制度执行</span></footer>
+      <p class="source-note"><a href="https://github.com/don7how/RADIUS" target="_blank" rel="noopener noreferrer">RADIUS 源码 · AGPL-3.0</a></p></main><script src="/desktop-settings.js"></script>
+    </div>
+    <div class="toast hidden" id="toast" role="status"></div>
+    <script src="station-camera.js?v=1"></script>
+    <script src="ground-radius.js?v=perspective1"></script>
+    <script src="app.js?v=station2"></script>
+  </body>
+</html>

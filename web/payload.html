@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- RADIUS source edition, modified 2026-12-26. AGPL-3.0-only -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>装载检查 · RADIUS</title>
+<link rel="stylesheet" href="styles.css?v=stations"><link rel="stylesheet" href="payload.css?v=1"></head>
+<body><div class="app-shell">
+      <aside class="sidebar" aria-label="工作台导航">
+        <div class="brand"><div class="brand-mark"><span></span><span></span><span></span></div><div><strong>RADIUS</strong><small>工地值守台</small></div></div>
+        <nav class="nav-list" aria-label="切换功能">
+          <a class="nav-item" href="./"><span class="nav-icon" aria-hidden="true">◎</span>安全半径</a>
+          <a class="nav-item" href="fleet.html"><span class="nav-icon" aria-hidden="true">▤</span>车辆门岗</a>
+          <a class="nav-item" href="tracking.html"><span class="nav-icon" aria-hidden="true">⌖</span>车辆定位</a>
+          <a class="nav-item active" aria-current="page" href="payload.html"><span class="nav-icon" aria-hidden="true">▱</span>装载检查</a>
+        </nav>
+      </aside>
+      <main class="main-content">
+<header class="topbar"><div><span class="section-kicker">LOAD INSPECTION / 04</span><h1>车斗装载检查</h1><p class="subtitle">查看车厢或铲斗内的料面，按录像时间记录近满、未满、空斗和无法判断的画面。</p></div></header>
+<section class="workspace-grid station-grid"><article class="panel input-panel"><div class="panel-head"><div><span class="section-kicker">INPUT</span><h2>装载检查来源</h2></div></div>
+<div class="source-tabs" role="group" aria-label="装载来源"><button class="source-tab active" data-src="file" type="button"><b>图片 / 录像</b><small>本地文件</small></button><button class="source-tab" type="button" data-src="camera"><b>装载区摄像头</b><small>连续抽帧</small></button></div>
+<div id="loadFiles"><div class="load-buttons"><button id="browseLoad" type="button" class="outline-button">选择本地文件</button></div>
+<input id="loadFile" type="file" accept="image/*,video/*" hidden></div>
+<div id="loadCamera" hidden><label class="load-field">装载区镜头<select id="loadDevice"><option value="">系统默认摄像头</option></select></label><div class="load-buttons"><button id="connectLoad" class="primary-button" type="button">开启装载区镜头</button><button id="stopLoadCamera" type="button" class="outline-button" hidden>关闭镜头</button></div></div>
+<hr><label class="load-field">检查对象<select id="loadTarget"><option value="truck">自卸车或敞口货车车厢</option><option value="bucket">挖掘机 / 装载机铲斗</option></select></label>
+<label class="load-field">录像取样间隔<select id="loadInterval"><option value="2">每 2 秒</option><option value="1">每 1 秒</option><option value="4">每 4 秒</option></select></label>
+<div class="load-buttons"><button type="button" class="outline-button" id="selectBox" disabled>手动框选车斗</button><button type="button" class="text-button" id="clearBox" hidden>恢复自动定位</button></div>
+<p class="load-note" id="roiInfo">默认自动定位车斗。同框多车时，可在画面中拖一个框指定目标。</p>
+<details class="station-settings"><summary>装载服务设置</summary><label class="load-field">本地推理地址<input id="loadBase" type="url" value="http://127.0.0.1:8000"></label></details>
+</article><article class="panel preview-panel"><div class="panel-head"><div><span class="section-kicker">LOAD VIEW</span><h2>装载画面</h2></div><span class="mode-badge">本地视觉模型</span></div>
+<div class="stage" id="loadStage"><div class="stage-empty" id="loadEmpty"><b>等待装载画面</b><small>请选择本地文件或开启摄像头</small></div><img class="media-preview hidden" id="loadImage" alt="装载图片"><video class="media-preview hidden" id="loadVideo" muted playsinline></video><canvas class="overlay-canvas" id="loadOverlay"></canvas></div>
+<div class="preview-footer"><span class="load-note" id="loadStatus" role="status">等待输入</span><button class="primary-button" type="button" id="inspectLoad" disabled>开始分析</button></div>
+<div class="load-result"><div><span class="section-kicker">本帧目测</span><strong id="loadLabel">—</strong></div><div><p id="loadReason">画面应能看到斗沿和内部物料。</p><small id="loadMeta">外观判断不换算为吨数或容积百分比。</small></div></div></article></section>
+<section class="panel load-history"><div class="panel-head"><div><span class="section-kicker">FRAME LOG</span><h2>逐帧结果</h2></div><div><span class="load-note" id="loadCount">0 帧</span></div></div><p class="load-note" id="loadTally"></p><div id="loadRows" aria-label="点击录像记录可回看对应画面">尚未分析。</div></section>
+<section class="panel load-history" id="loadVisitPanel"><div class="panel-head"><div><span class="section-kicker">GATE RECORD</span><h2>关联门岗车次</h2></div><a href="fleet.html#fleet" class="load-link" id="loadGateLink">前往门岗车次</a></div><p class="load-note" id="loadVisit">从在场车次详情进入，可人工确认并登记一帧实测结果。</p><button id="saveLoad" type="button" class="outline-button" hidden disabled>确认本帧并登记到车次</button></section>
+<p class="load-note">本地模型使用 <a href="https://github.com/QwenLM/Qwen3-VL" target="_blank" rel="noopener">Qwen3-VL</a>。近满表示料面接近或超过斗沿，单目视频只能反映可见装载状态。</p>
+<p class="source-note"><a href="https://github.com/don7how/RADIUS" target="_blank" rel="noopener noreferrer">RADIUS 源码 · AGPL-3.0</a></p></main><script src="/desktop-settings.js"></script></div><script src="fleet-link.js?v=1"></script><script src="station-camera.js?v=1"></script><script src="payload.js?v=1"></script></body></html>

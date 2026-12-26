@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- RADIUS source edition, modified 2026-12-26. AGPL-3.0-only -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>车辆定位 · RADIUS</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css?v=stations"><link rel="stylesheet" href="tracking.css?v=1">
+</head>
+<body class="gps-station">
+<div class="app-shell">
+  <aside class="sidebar" aria-label="工作台导航">
+    <div class="brand"><div class="brand-mark"><span></span><span></span><span></span></div><div><strong>RADIUS</strong><small>工地值守台</small></div></div>
+    <nav class="nav-list" aria-label="切换功能">
+      <a class="nav-item" href="./"><span class="nav-icon" aria-hidden="true">◎</span>安全半径</a>
+      <a class="nav-item" href="fleet.html"><span class="nav-icon" aria-hidden="true">▤</span>车辆门岗</a>
+      <a class="nav-item active" aria-current="page" href="tracking.html"><span class="nav-icon" aria-hidden="true">⌖</span>车辆定位</a>
+          <a class="nav-item" href="payload.html"><span class="nav-icon" aria-hidden="true">▱</span>装载检查</a>
+    </nav>
+  </aside>
+  <main class="main-content">
+    <header class="topbar gps-header"><div><span class="section-kicker">DISPATCH / 03</span><h1>车辆定位与电子围栏</h1>
+      <p class="subtitle" id="siteTitle">正在读取场地和监控范围…</p></div>
+      <div class="gps-modes" role="group" aria-label="定位数据来源">
+        <button type="button" id="demoMode" aria-pressed="true">模拟调度</button><button type="button" id="liveMode" aria-pressed="false">真实 GPS</button>
+      </div>
+    </header>
+    <section class="gps-metrics" aria-label="当前调度指标">
+      <div><small>已上报车辆</small><b id="gpsTotal">—</b></div><div><small>当前行驶</small><b id="gpsMoving">—</b></div>
+      <div><small>装卸区停留</small><b id="gpsWorking">—</b></div><div><small>未恢复告警</small><b id="gpsAlarms">—</b></div>
+    </section>
+    <section class="gps-layout">
+      <article class="panel gps-map-card">
+        <div class="gps-panel-head"><div><span class="section-kicker">SITE MAP</span><h2>作业区地图</h2></div>
+          <div class="map-controls"><button id="mapHome" type="button" class="outline-button">全场视图</button></div></div>
+        <div class="gps-map-wrap"><div id="gpsMap" aria-label="场地地图，可缩放、平移和选择车辆"></div>
+          <div id="gpsAlert" class="gps-alert" hidden><b>围栏告警</b><span role="status" id="alarmText"></span><button type="button" id="focusAlarm">定位车辆</button></div>
+        </div>
+        <div class="gps-legend"><span><i class="legend-fence"></i>作业场界</span><span><i class="legend-road"></i>允许运输道路</span><span><i class="legend-closed"></i>封闭区</span><span><i class="legend-pad"></i>装卸作业区</span></div>
+        <p class="gps-help" id="mapCredit"></p>
+      </article>
+      <article class="panel gps-vehicles"><div class="gps-panel-head"><div><span class="section-kicker">FLEET</span><h2>车辆动态</h2></div><span class="gps-tag" id="sourceBadge">模拟调度</span></div>
+        <div id="vehicleList" class="vehicle-list"></div>
+        <div id="trackDetail" class="gps-detail">选择车辆可查看坐标、精度和最近轨迹。</div>
+        <p id="gateLinkLine" class="gps-detail" hidden><span id="linkedGate"></span>　<a id="linkedGateOpen" class="fleet-link"></a></p>
+        <div class="gps-footer"><span id="gpsClock">连接中…</span><button type="button" class="outline-button" id="drillButton">安排随机越界</button></div>
+        <p class="gps-help" id="gpsStatus" role="status"></p><p class="gps-help" id="drillNote" role="status"></p>
+      </article>
+    </section>
+    <section class="panel gps-events"><div class="gps-panel-head"><div><span class="section-kicker">GEOFENCE LOG</span><h2>围栏告警记录</h2></div>
+      <span class="gps-help">连续两次有效越界定位触发，返回后记录恢复</span></div>
+      <div id="eventList"></div>
+    </section>
+    <details class="panel gps-info"><summary>场地说明、围栏规则与 GPS 接口</summary>
+      <div class="gps-info-grid"><section><h3>现场调度规则</h3><p id="ruleInfo"></p><p>边界外的车辆需核查是否获准调离。进入封闭区由调度联系司机确认。真实车在装卸区停留只表示位置和速度，货物交接以门岗作业记录为准。</p>
+        <p>行业应用可查看 <a href="https://www.topconpositioning.com/us/en/solutions/technology/infrastructure-software-and-services/topcon-tierra" target="_blank" rel="noopener">Topcon 设备围栏</a>和 <a href="https://www.aptella.com/news/digitising-the-material-management-process-for-quarry-managers/" target="_blank" rel="noopener">采石场装卸调度案例</a>。</p></section>
+      <section><h3>接入车辆终端</h3><p>Traccar 可解码终端协议并用 JSON 转发。本站接收 <code>POST /gps/ingest/traccar</code>，使用服务端 Bearer 令牌。原始坐标使用 WGS84，Traccar 速度由节换算为 km/h。</p>
+        <p>本机 OsmAnd 接收地址 <code id="desktopGps"></code>。现场设备通过可访问的 Traccar 网关转发，接入后在「真实 GPS」查看。<a href="https://www.traccar.org/forward/" target="_blank" rel="noopener">Traccar 官方接入说明</a></p><form class="gps-endpoint" id="gpsEndpointForm"><label>定位服务地址<input type="url" id="gpsEndpoint" required></label><button type="submit" class="outline-button">应用地址</button></form></section></div>
+    </details>
+  <p class="source-note"><a href="https://github.com/don7how/RADIUS" target="_blank" rel="noopener noreferrer">RADIUS 源码 · AGPL-3.0</a></p></main><script src="/desktop-settings.js"></script>
+</div>
+<script src="fleet-link.js?v=1"></script><script src="vendor/leaflet/leaflet.js"></script><script src="tracking.js?v=assets1"></script>
+</body></html>

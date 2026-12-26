@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- RADIUS source edition, modified 2026-12-26. AGPL-3.0-only -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>车辆门岗 · RADIUS</title>
+  <link rel="stylesheet" href="styles.css?v=stations"><link rel="stylesheet" href="fleet.css?v=2"></head>
+<body class="gate-station"><div class="app-shell">
+      <aside class="sidebar" aria-label="工作台导航">
+        <div class="brand"><div class="brand-mark"><span></span><span></span><span></span></div><div><strong>RADIUS</strong><small>工地值守台</small></div></div>
+        <nav class="nav-list" aria-label="切换功能">
+          <a class="nav-item" href="./"><span class="nav-icon" aria-hidden="true">◎</span>安全半径</a>
+          <a class="nav-item active" aria-current="page" href="fleet.html"><span class="nav-icon" aria-hidden="true">▤</span>车辆门岗</a>
+          <a class="nav-item" href="tracking.html"><span class="nav-icon" aria-hidden="true">⌖</span>车辆定位</a>
+          <a class="nav-item" href="payload.html"><span class="nav-icon" aria-hidden="true">▱</span>装载检查</a>
+        </nav>
+      </aside>
+      <main class="main-content" id="gate">
+        <header class="topbar"><div><span class="section-kicker">GATE / 02</span><h1>车辆门岗</h1>
+          <p class="subtitle">核对入口车牌，办理车辆预约、装卸和离场。</p></div></header>
+        <section class="workspace-grid station-grid">
+          <article class="panel input-panel"><div class="panel-head"><div><span class="section-kicker">GATE INPUT</span><h2>门岗识别来源</h2></div></div>
+            <div class="source-tabs" role="group" aria-label="门岗来源">
+              <button class="source-tab active" data-gate-source="upload" aria-pressed="true" type="button"><span>↥</span><b>门岗文件</b><small>图片 / 视频</small></button>
+              <button class="source-tab" data-gate-source="camera" aria-pressed="false" type="button"><span>◉</span><b>入口摄像头</b><small>实时读牌</small></button>
+            </div>
+            <div id="gateUpload" class="source-content"><div class="dropzone" id="gateDrop">
+              <input id="gateFile" type="file" accept="image/*,video/*" hidden>
+              <div class="drop-icon">↥</div><h3>选择门岗图片或录像</h3><p>也可拖入文件，支持 JPG、PNG、MP4 等格式</p>
+              <button class="outline-button" type="button" id="gateBrowse">选择门岗文件</button></div>
+              <div id="gateChip" class="file-chip hidden"><span class="file-icon">▣</span><b id="gateName"></b><button id="gateClear" type="button" aria-label="移除门岗文件">×</button></div>
+            </div>
+            <div id="gateCamera" class="source-content hidden"><label class="field-label" for="gateDevice">入口摄像头</label><select id="gateDevice" class="plain-input"><option value="">系统默认摄像头</option></select>
+              <label class="gate-toggle"><input id="gateAuto" type="checkbox"> 入口摄像头自动签到</label>
+              <p class="fleet-help">在入口单车道使用。连续两帧清晰读到同一主车号后签到。</p>
+              <div class="station-buttons"><button id="gateStart" class="primary-button" type="button">开启入口摄像头</button><button id="gateStop" class="outline-button" type="button" hidden>停止入口摄像头</button></div>
+              <p id="gateLast" class="fleet-help" role="status"></p>
+            </div>
+            <details class="station-settings"><summary>门岗服务设置</summary>
+              <label class="field-label" for="gateBase">门岗服务地址</label><input class="plain-input" id="gateBase" type="url" value="http://127.0.0.1:8000">
+              <label class="field-label" for="gateToken">访问令牌（可选）</label><input id="gateToken" class="plain-input" type="password">
+            </details>
+          </article>
+          <article class="panel preview-panel"><div class="panel-head"><div><span class="section-kicker">PLATE READER</span><h2>门岗画面</h2></div><span class="mode-badge">中国车牌</span></div>
+            <div class="stage" id="gateStage"><div class="stage-empty" id="gateEmpty"><div class="empty-rings"><span></span><span></span></div><b>等待门岗画面</b><small>上传文件或开启入口摄像头</small></div>
+              <img id="gateImage" class="media-preview hidden" alt="门岗图片"><video id="gateVideo" class="media-preview hidden" muted playsinline></video><canvas class="overlay-canvas" id="gateCanvas"></canvas></div>
+            <div class="preview-footer"><span class="fleet-help" id="gateFrame" role="status">等待输入</span><button class="primary-button" id="gateAnalyze" type="button" disabled>开始读牌</button></div>
+            <div class="gate-readout"><h3>本帧车牌</h3><p class="fleet-help" id="plateStatus"></p><div id="plateList" class="plate-list"></div></div>
+          </article>
+        </section>
+        <section class="panel fleet-panel" id="fleet" aria-labelledby="fleetHeading">
+          <div class="panel-head fleet-head">
+            <div><span class="section-kicker">GATE / DISPATCH</span><h2 id="fleetHeading">车辆进出场台账</h2>
+              <p class="fleet-help">按车次核对预约、装卸进度和验牌记录。时间均为北京时间。</p></div>
+            <div class="fleet-actions"><button class="outline-button" id="walkIn" type="button">临时到场</button><button class="primary-button" id="newBooking" type="button">＋ 新建预约</button></div>
+          </div>
+          <div class="fleet-stats" aria-label="当日车次统计">
+            <div><span>待到场</span><strong id="fleetDue">—</strong></div>
+            <div><span>当前在场</span><strong id="fleetOnSite">—</strong></div>
+            <div><span>迟到 / 逾期未到</span><strong id="fleetLate">—</strong></div>
+            <div><span>在场超时</span><strong id="fleetOver">—</strong></div>
+          </div>
+          <div class="fleet-toolbar">
+            <label>业务日期<input type="date" id="fleetDay" required></label>
+            <label>筛选<select id="fleetFilter"><option value="all">全部车次</option><option value="planned">待到场</option><option value="onsite">在场车辆</option><option value="late">迟到 / 逾期未到</option><option value="unbooked">无预约</option><option value="over">在场超时</option><option value="review">车牌待核对或异常</option><option value="departed">已离场</option></select></label>
+            <label class="fleet-search">搜索<input id="fleetSearch" type="search" placeholder="车牌、货物、作业位或承运方"></label>
+            <button type="button" id="fleetRefresh" class="text-button">刷新</button>
+          </div>
+          <div class="fleet-table-wrap"><table class="fleet-table">
+            <thead><tr><th>车牌或设备号 / 类型</th><th>作业 / 作业位</th><th>预约 / 到场</th><th>现场进度</th><th>停留 / 验牌</th><th>办理</th></tr></thead>
+            <tbody id="fleetRows"></tbody>
+          </table></div>
+          <p class="fleet-help" id="fleetStatus" role="status">正在读取台账…</p>
+        </section>
+
+
+        <section class="panel fleet-panel" id="assets" aria-labelledby="assetHeading">
+          <div class="panel-head fleet-head"><div><span class="section-kicker">ASSETS / GPS</span><h2 id="assetHeading">设备档案与门岗联动</h2>
+          <p class="fleet-help">车牌或场内编号对应一个 GPS 终端。选择设备可查看车次与地图位置。</p></div>
+          <button class="primary-button" id="bindAsset" type="button">绑定 GPS 终端</button></div>
+          <div class="fleet-toolbar"><button type="button" class="outline-button" id="formalAssets" aria-pressed="true">真实设备档案</button>
+          <button type="button" class="outline-button" id="demoAssets" aria-pressed="false">围栏演练车队</button>
+          <label>设备类别<select id="assetKind"><option value="">全部类别</option></select></label></div>
+          <div id="assetList" class="asset-grid"></div><p class="fleet-help" id="assetStatus" role="status"></p>
+        </section>
+      <p class="source-note"><a href="https://github.com/don7how/RADIUS" target="_blank" rel="noopener noreferrer">RADIUS 源码 · AGPL-3.0</a></p></main><script src="/desktop-settings.js"></script></div><div class="toast hidden" id="toast" role="status"></div>
+    <dialog id="fleetDialog" class="fleet-dialog" aria-labelledby="fleetDialogTitle">
+      <div class="dialog-head"><div><span class="section-kicker">GATE / RECORD</span><h2 id="fleetDialogTitle"></h2></div><button class="outline-button" id="fleetClose" type="button" aria-label="关闭车辆窗口">关闭</button></div>
+      <div id="fleetDialogBody"></div>
+      <p class="fleet-error" id="fleetError" role="alert"></p>
+    </dialog>
+    <script src="fleet-link.js?v=1"></script><script src="station-camera.js?v=1"></script><script src="fleet.js?v=fleet-assets1"></script><script src="fleet-assets.js?v=1"></script><script src="gate-input.js?v=1"></script></body></html>

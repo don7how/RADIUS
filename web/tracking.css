@@ -1,0 +1,54 @@
+.gps-header {align-items:center;flex-wrap:wrap}
+.gps-modes {display:inline-flex;align-items:center;background:#e5ece5;border:1px solid #cedacd;border-radius:12px;padding:4px;gap:3px}
+.gps-modes button {border:0;background:transparent;color:#506556;border-radius:8px;padding:8px 17px;font-size:13px;font-weight:650}
+.gps-modes button[aria-pressed=true] {background:#1d392c;color:#eff9e9;box-shadow:0 2px 5px #13291e24}
+.gps-metrics {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 14px}
+.gps-metrics>div {display:flex;justify-content:space-between;align-items:center;padding:13px 17px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.gps-metrics small {color:#53675b;font-size:12px}.gps-metrics b {font-size:25px;color:#23402e}
+.gps-metrics>div:last-child b[data-alarm=yes] {color:#a43c25}
+.gps-layout {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(255px,.75fr);gap:14px;align-items:start}
+.gps-map-card,.gps-vehicles,.gps-events,.gps-info {padding:17px}
+.gps-panel-head,.gps-footer {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gps-panel-head h2 {font-size:19px;letter-spacing:-.03em;margin:2px 0 0}
+.gps-map-card {min-width:0}
+#gpsMap {height:clamp(370px,39vw,530px);width:100%;margin:13px 0 8px;border-radius:9px;background:#303d35;isolation:isolate;z-index:0}
+#gpsMap .leaflet-control-attribution {font-size:9px;color:#263c2e;background:#ffffffdb}
+#gpsMap .leaflet-control-scale-line {background:#fbfff2c9}
+.gps-legend {display:flex;gap:13px;flex-wrap:wrap;font-size:11px;color:#475f50}
+.gps-legend span {display:inline-flex;align-items:center;gap:5px}.gps-legend i {width:16px;height:8px;border-radius:2px;display:inline-block}
+.legend-fence {border:2px dashed #367b4b}.legend-road {background:#35b6c4}.legend-closed {background:#e97460}.legend-pad {background:#e6bb53}
+.gps-help,.gps-footer span,.gps-detail,.gps-info p {font-size:12px;color:#52675a;line-height:1.6}
+.gps-help {margin:7px 0 0}.gps-help:empty {display:none}
+.gps-tag {font-size:11px;color:#335d31;border:1px solid #c5dbb3;background:#edf7e5;border-radius:20px;padding:4px 9px}
+.vehicle-list {margin-top:12px;display:grid;gap:7px;max-height:385px;overflow:auto}
+.vehicle-row {display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:8px;text-align:left;width:100%;padding:9px 10px;border:1px solid #dce5dc;border-radius:9px;background:#f8faf7;color:#263a2e}
+.vehicle-row:hover,.vehicle-row[aria-pressed=true] {border-color:#7ba773;background:#eff7ea}
+.vehicle-row>i {width:8px;height:8px;border-radius:50%;background:#488168}
+.vehicle-row.alert>i {background:#dc6149}.vehicle-row.off>i {background:#a2ada4}
+.vehicle-row strong,.vehicle-row small {display:block}.vehicle-row strong {font-size:13px}.vehicle-row small {font-size:11px;color:#5e7163;margin-top:3px}
+.vehicle-row span:last-child {font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gps-detail {padding:11px;background:#eef4ed;border-radius:8px;margin:12px 0;overflow-wrap:anywhere}
+.gps-footer span {font-variant-numeric:tabular-nums}
+.gps-events,.gps-info {margin-top:14px}.gps-events #eventList {margin-top:11px;max-height:290px;overflow:auto}
+.gps-event {width:100%;background:white;border:none;border-top:1px solid var(--line);padding:9px 3px;text-align:left;display:grid;grid-template-columns:65px 58px minmax(80px,1fr) minmax(115px,2fr);gap:9px;align-items:center;color:#283d30;font-size:12px}
+.gps-event:hover {background:#f4f7f1}.gps-event time {font-family:monospace;color:#52645a}
+.gps-flag {display:inline-block;width:max-content;padding:3px 6px;border-radius:5px;font-size:10px;color:#8c3027;background:#ffe7e2}
+.gps-flag.clear {background:#e6f4df;color:#376136}
+.gps-empty {padding:13px 4px;color:#637468;font-size:13px}
+.gps-info summary {cursor:pointer;font-size:13px;font-weight:650}
+.gps-info-grid {display:grid;grid-template-columns:1fr 1fr;gap:18px}.gps-info h3 {font-size:14px;margin-bottom:0}
+.gps-info code {overflow-wrap:anywhere;color:#284837}.gps-info a,.gps-help a {color:#305e42}
+.leaflet-container .gps-zone-label {background:#192e25d9;color:#fff8d9;font-size:11px;padding:2px 5px;border:none;box-shadow:none}
+.leaflet-container .gps-unit-icon {background:none;border:0;transition:transform .8s linear}
+.gps-pin {display:flex;align-items:center;justify-content:center;gap:1px;height:25px;padding:0 5px;border-radius:14px;background:#153c36;border:2px solid #8df1c8;box-shadow:0 1px 6px #10211fb3;white-space:nowrap;font:bold 11px 'Segoe UI',sans-serif;color:#fff}
+.gps-pin.alarm {background:#823123;border-color:#ffbe97}.gps-pin.off {background:#4e5c53;border-color:#c4cebd}
+.gps-pin.chosen {box-shadow:0 0 0 3px #fff7c6,0 2px 8px #14231b}
+.gps-pin i {display:block;font-size:11px;font-style:normal}.gps-popup {font:12px/1.6 'Microsoft YaHei',sans-serif}
+@media(prefers-reduced-motion:reduce){.leaflet-container .gps-unit-icon{transition:none}}
+@media(max-width:850px){.gps-layout{grid-template-columns:1fr}.vehicle-list{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.gps-info-grid{grid-template-columns:1fr}.gps-metrics{gap:7px}.gps-metrics>div{padding:9px}}
+@media(max-width:560px){.gps-modes{margin-top:7px}.gps-metrics{grid-template-columns:1fr 1fr}.gps-event{grid-template-columns:54px 40px minmax(60px,1fr) minmax(85px,1.4fr);gap:4px}.gps-map-card,.gps-events,.gps-vehicles,.gps-info{padding:12px}#gpsMap{height:350px}}
+.gps-flag.changed{color:#71481f;background:#fff0d5}
+.gps-endpoint{display:flex;align-items:end;gap:9px;flex-wrap:wrap}.gps-endpoint label{display:grid;gap:4px;color:#52675a;font-size:12px}.gps-endpoint input{border:1px solid var(--line);border-radius:6px;font:inherit;padding:7px 9px;min-width:200px}
+.gps-map-wrap{position:relative;margin:13px 0 8px}.gps-map-wrap #gpsMap{margin:0}
+.gps-alert{position:absolute;right:8px;top:8px;z-index:2;max-width:calc(100% - 65px);display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid #ffa996;border-radius:8px;padding:6px 9px;background:#702e24f5;color:#fff7f1;font-size:11px;box-shadow:0 2px 8px #32201955}
+.gps-alert button{border:1px solid #d9a894;border-radius:5px;background:#fff3e5;color:#683022;padding:2px 5px;font-size:11px}
