@@ -10,14 +10,14 @@ RADIUS 面向施工现场的门岗、调度和安全值守人员。工作台由�
 
 ## 在线安装包：首次运行自动下载运行环境
 
-[GitHub Releases](https://github.com/don7how/RADIUS/releases/latest) 提供轻量在线安装包 `RADIUS-Setup-v1.0.0-Windows-x64.zip`（约 17 MB）。压缩包已内置图形启动器 `RADIUS.exe`、首次安装器 `RADIUS-Setup.exe`、完整 `app/` 与 `web/`、GeoCalib 源码包，以及上游镜像拿不到的自训练 CIS 检测权重 `runs/cis_detection_full/weights/best.pt`（20.8 MB）。
+[GitHub Releases](https://github.com/don7how/RADIUS/releases/latest) 提供在线安装包 `RADIUS-Setup-v1.0.0-Windows-x64.zip`（约 172 MB）。压缩包已内置图形启动器 `RADIUS.exe`、首次安装器 `RADIUS-Setup.exe`、完整 `app/` 与 `web/`、GeoCalib 源码与 pinhole 权重（110.7 MB）、YOLO26-plate 车牌权重（约 62 MB）、65 轮训练记录，以及上游镜像拿不到的自训练 CIS 检测权重 `runs/cis_detection_full/weights/best.pt`（20.8 MB）。
 
 1. 将 ZIP 解压到较短且有写权限的目录，例如 `D:\RADIUS-Online`，双击 `RADIUS-Setup.exe`。
-2. 首次运行显示下载进度：自动获取 Python 3.11.9 嵌入式运行时、`requirements.txt` 与 `requirements-vision.txt` 依赖、`kornia==0.9.0`，随后下载并校验 GeoCalib、YOLO26-plate 与 Qwen3-VL-2B-Instruct 权重。全部完成后写入 `engine/runtime-ready.json` 并自动以完整视觉模式启动工作台；以后可直接运行 `RADIUS.exe --vision` 或再次运行 `RADIUS-Setup.exe`。
+2. 首次运行显示下载进度：自动获取 Python 3.11.9 嵌入式运行时、`requirements.txt` 与 `requirements-vision.txt` 依赖、`kornia==0.9.0`，随后下载并校验 Qwen3-VL-2B-Instruct 快照；包内已有的 GeoCalib、车牌权重和 CIS 权重经哈希核验后直接跳过下载。全部完成后写入 `engine/runtime-ready.json` 并自动以完整视觉模式启动工作台；以后可直接运行 `RADIUS.exe --vision` 或再次运行 `RADIUS-Setup.exe`。
 3. 每个组件按「官方源 → 国内镜像」顺序尝试，失败或长时间低速自动换下一个源并保留 `.part` 继续断点续传。Python 回退华为云、npmmirror、阿里云；pip 回退清华 TUNA、阿里云、中科大；Hugging Face 回退 `hf-mirror.com`；GitHub Release 权重回退 ghproxy.net、gh-proxy.com。自定义权重随包提供，不依赖第三方下载站。
 4. 需要本机代理时执行 `RADIUS-Setup.exe --proxy http://127.0.0.1:7892`；也可设置 `HTTPS_PROXY` 环境变量。`RADIUS-Setup.exe --verify` 只核验已装组件，`--repair` 强制重新检查并补齐缺失文件。日志在 `%LOCALAPPDATA%\RADIUS\logs\bootstrap.log`。
 
-在线引导器按 `requirements*.txt` 从镜像现场解析依赖版本，不保证与离线发行包固定的 Python/PyTorch 版本逐字节一致；默认提供完整视觉、门岗、安全半径、模拟定位与装载检查所需的 Python 组件，真实 GPS 网关的 JRE/Traccar 仍需按[配置指南](docs/SETUP.md)另行安装。首次初始化需要下载数 GB 数据，但发布包已经携带无法从上游镜像取得的启动器、应用代码与自训练权重。
+在线引导器按 `requirements*.txt` 从镜像现场解析依赖版本，不保证与离线发行包固定的 Python/PyTorch 版本逐字节一致；默认提供完整视觉、门岗、安全半径、模拟定位与装载检查所需的 Python 组件，真实 GPS 网关的 JRE/Traccar 仍需按[配置指南](docs/SETUP.md)另行安装。首次初始化主要只需再下载 Python 依赖与约 4.07 GB 的 Qwen 快照，其余较小权重、应用代码和自训练权重已经随发布包携带。
 
 ## 功能总览
 
