@@ -1,25 +1,12 @@
 # RADIUS 工地值守台
 
-[English](README.en.md) · [Windows 离线版下载](https://github.com/don7how/RADIUS/releases/latest) · [模型与 GPS 配置](docs/SETUP.md) · [许可与来源](NOTICE.md) · [隐私与安全](SECURITY.md) · [贡献指南](CONTRIBUTING.md)
+[English](README.en.md) · [模型与 GPS 配置](docs/SETUP.md) · [许可与来源](NOTICE.md) · [隐私与安全](SECURITY.md) · [贡献指南](CONTRIBUTING.md)
 
 **面向 Windows 的本地工地值守工作台：把门岗台账、车辆定位、电子围栏、人机安全半径、车牌识别和装载检查放进同一个浏览器界面，数据留在本机。**
 
 RADIUS 面向施工现场的门岗、调度和安全值守人员。工作台由本机 Python 服务提供，浏览器只访问 `127.0.0.1`；台账与定位状态写入本地 SQLite，视觉推理在装有本地模型的机器上完成，不需要云账号，也不依赖在线地图瓦片。
 
 仓库提供**源码、依赖声明、虚构场地配置和完整可运行的演示模式**。模型权重、真实场地几何、摄像头画面和业务数据库不在仓库内，由使用者在自己的环境中准备。
-
-## 下载 Windows x64 离线版
-
-不想配置 Python、CUDA 或模型，可以直接下载 [GitHub Releases 的 Windows x64 离线版](https://github.com/don7how/RADIUS/releases/latest)。离线包已包含启动器「RADIUS 工地值守台.exe」、Python 3.11.15、CUDA 版 PyTorch、模型权重、OpenJDK 21 JRE、Traccar 6.17.0、两段演示录像、离线卫星底图和 65 轮训练结果，解压后双击 EXE 即可使用，日常运行不需要另装 Python、Java、Conda 或联网。
-
-**EXE 只是启动器，不能单独下载运行。** 发布包中约 23 KB 的 EXE 需要与同目录的 `app`、`engine`、`web`、`runs` 成套使用。完整离线包解压后约 **7.94 GB、1.8 万个文件**；GitHub 限制单个 Release 附件必须小于 2 GiB，因此发布包采用 7z 压缩多卷归档（文件名形如 `RADIUS-Console-v1.0.0-Windows-x64.7z.001`、`.002`……），并附 `SHA256SUMS.txt`。
-
-1. 安装 [7-Zip](https://www.7-zip.org/)（23.01 或更新版本）。
-2. 从 Releases 页面下载**全部** `RADIUS-Console-v1.0.0-Windows-x64.7z.0xx` 分卷和 `SHA256SUMS.txt` 到同一目录，不要改名、不要漏下任何一卷。可用 `Get-ChildItem .\RADIUS-Console-v1.0.0-Windows-x64.7z.* | Get-FileHash -Algorithm SHA256` 与 `SHA256SUMS.txt` 对照。
-3. 右键第一卷 `.7z.001`，选择「7-Zip → 提取到当前位置」；或在 PowerShell 执行 `7z x .\RADIUS-Console-v1.0.0-Windows-x64.7z.001 -oD:\`，得到 `D:\RADIUS` 目录。7-Zip 会自动依次读取后续分卷，缺少任一卷都会报错。
-4. 双击 `D:\RADIUS\RADIUS 工地值守台.exe`，启动器校验并拉起随包组件后自动打开工作台。默认业务数据目录为 `%LOCALAPPDATA%\RADIUS\SiteConsole`，与程序目录分开；关闭启动器窗口即停止本机服务。
-
-详细操作、随包组件版本与文件校验值见离线包内的 `使用说明.txt`、`组件与来源.txt`、`组件版本与模型校验.json`。离线包中的第三方模型、示例视频、底图和运行时按各自许可分发；EXE 未做商业代码签名，首次运行可能出现 SmartScreen 提示，请先核对分卷哈希与来源。仓库源码本身仍不包含权重、样本和运行时，见[许可与来源](NOTICE.md)。
 
 ## 功能总览
 
