@@ -72,11 +72,14 @@ def run_drill(request: Request):
     return {'scheduled':demo().drill()}
 
 
-router = APIRouter(prefix='/gps', tags=['site GPS'])
+# demo_router already carries the /gps prefix. Keeping this parent router
+# unprefixed lets the same demo endpoints resolve at /gps/* both when mounted
+# directly (demo mode) and through this combined router (vision mode).
+router = APIRouter(tags=['site GPS'])
 router.include_router(demo_router)
 
 
-@router.get('/live')
+@router.get('/gps/live')
 def latest_positions():
     state = live().snapshot()
     bindings = {a['terminal']: a for a in fleet_api.store.assets()}
@@ -86,7 +89,7 @@ def latest_positions():
     return state
 
 
-@router.post('/ingest/traccar')
+@router.post('/gps/ingest/traccar')
 def ingest(report: TraccarReport, authorization: Annotated[str | None, Header()] = None):
     expected = 'Bearer ' + gateway_token(GPS_DIR)
     if not secrets.compare_digest((authorization or '').encode(), expected.encode()):
